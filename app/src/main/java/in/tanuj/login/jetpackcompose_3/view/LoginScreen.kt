@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -32,11 +33,11 @@ import `in`.tanuj.login.jetpackcompose_3.R
 @Composable
 fun LoginScreen(modifier: Modifier = Modifier) {
 
-    val email by remember {
+    var email by remember {
         mutableStateOf("")
     }
 
-    val pass by remember {
+    var pass by remember {
         mutableStateOf("")
     }
 
@@ -58,14 +59,21 @@ fun LoginScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        OutlinedTextField(email, onValueChange = {}, label = {
+        OutlinedTextField(email, onValueChange = {
+            email = it
+        }, label = {
             Text(text = "Email Address")
         })
         Spacer(modifier = Modifier.height(16.dp))
-        OutlinedTextField(pass, onValueChange = {}, label = {
-            Text(text = "Password")
-        }, visualTransformation = PasswordVisualTransformation(),
-            )
+        OutlinedTextField(
+            pass, onValueChange = {
+                pass = it
+            },
+            label = {
+                Text(text = "Password")
+            },
+            visualTransformation = PasswordVisualTransformation(),
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
         Button(onClick = {
